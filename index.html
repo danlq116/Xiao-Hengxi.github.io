@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝肖恒熙生日快乐！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            background: linear-gradient(45deg, #ff006e, #ffbe0b, #fb5607, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite alternate, bounce 2s infinite;
+        }
+        
+        .name-highlight {
+            font-size: 5rem;
+            color: #ff006e;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
+            display: block;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite, colorChange 5s infinite alternate;
+        }
+        
+        .birthday-message {
+            font-size: 2rem;
+            margin: 30px 0;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            animation: slideIn 2s ease-out;
+        }
+        
+        .cube-container {
+            perspective: 1000px;
+            margin: 40px auto;
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: floatCube 6s ease-in-out infinite;
+        }
+        
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 8s infinite linear;
+            transform: rotateX(-15deg) rotateY(-15deg);
+        }
+        
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .mini-cube {
+            width: 64px;
+            height: 64px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .mini-cube:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        .front {
+            transform: translateZ(100px);
+        }
+        
+        .back {
+            transform: translateZ(-100px) rotateY(180deg);
+        }
+        
+        .right {
+            transform: translateX(100px) rotateY(90deg);
+        }
+        
+        .left {
+            transform: translateX(-100px) rotateY(-90deg);
+        }
+        
+        .top {
+            transform: translateY(-100px) rotateX(90deg);
+        }
+        
+        .bottom {
+            transform: translateY(100px) rotateX(-90deg);
+        }
+        
+        /* 魔方颜色 - 更鲜艳 */
+        .front .mini-cube { background-color: #ff006e; }
+        .back .mini-cube { background-color: #ffbe0b; }
+        .right .mini-cube { background-color: #3a86ff; }
+        .left .mini-cube { background-color: #8338ec; }
+        .top .mini-cube { background-color: #fb5607; }
+        .bottom .mini-cube { background-color: #06d6a0; }
+        
+        .wishes {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 3s ease-out;
+        }
+        
+        .wishes h2 {
+            margin-bottom: 20px;
+            color: #ff006e;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+        
+        .wishes p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .balloon {
+            width: 70px;
+            height: 85px;
+            border-radius: 50%;
+            margin: 0 15px;
+            position: relative;
+            animation: float 4s infinite ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 100px;
+            background: #fff;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:nth-child(1) {
+            background: radial-gradient(circle at 30% 30%, #ff006e, #c40055);
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: radial-gradient(circle at 30% 30%, #3a86ff, #2a5fc7);
+            animation-delay: 0.3s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: radial-gradient(circle at 30% 30%, #ffbe0b, #d69e09);
+            animation-delay: 0.6s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: radial-gradient(circle at 30% 30%, #06d6a0, #05b083);
+            animation-delay: 0.9s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: radial-gradient(circle at 30% 30%, #8338ec, #6a2dbf);
+            animation-delay: 1.2s;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 5;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff006e, #ffbe0b);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            position: relative;
+        }
+        
+        button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        footer {
+            margin-top: 50px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* 音乐播放器样式 */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .music-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .music-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .volume-slider {
+            width: 100px;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffbe0b;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .music-info {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        
+        /* 音乐启动界面 */
+        .music-start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .music-start-content {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            animation: popIn 1s ease-out;
+        }
+        
+        .music-start-content h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: #ffbe0b;
+            text-shadow: 0 0 15px rgba(255, 190, 11, 0.7);
+        }
+        
+        .music-start-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .start-music-btn {
+            background: linear-gradient(45deg, #ff006e, #ffbe0b);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        
+        .start-music-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* 跳舞元素 */
+        .dancing-elements {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .dancer {
+            font-size: 4rem;
+            margin: 0 15px;
+            animation: dance 1.5s infinite alternate;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+        
+        .dancer:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .dancer:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        .dancer:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+        
+        .dancer:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+        
+        /* 新增动画效果 */
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotateX(-15deg) rotateY(0deg); }
+            100% { transform: rotateX(-15deg) rotateY(360deg); }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+            100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        
+        @keyframes dance {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(-30px) rotate(15deg) scale(1.2); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ff006e; }
+            25% { color: #ffbe0b; }
+            50% { color: #3a86ff; }
+            75% { color: #8338ec; }
+            100% { color: #06d6a0; }
+        }
+        
+        @keyframes floatCube {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideIn {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name-highlight {
+                font-size: 3rem;
+            }
+            
+            .birthday-message {
+                font-size: 1.5rem;
+            }
+            
+            .cube-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .face {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .mini-cube {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .front {
+                transform: translateZ(75px);
+            }
+            
+            .back {
+                transform: translateZ(-75px) rotateY(180deg);
+            }
+            
+            .right {
+                transform: translateX(75px) rotateY(90deg);
+            }
+            
+            .left {
+                transform: translateX(-75px) rotateY(-90deg);
+            }
+            
+            .top {
+                transform: translateY(-75px) rotateX(90deg);
+            }
+            
+            .bottom {
+                transform: translateY(75px) rotateX(-90deg);
+            }
+            
+            .music-player {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+            
+            .volume-slider {
+                width: 80px;
+            }
+            
+            .music-start-content h2 {
+                font-size: 2rem;
+            }
+            
+            .music-start-content p {
+                font-size: 1.2rem;
+            }
+            
+            .dancer {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐启动界面 -->
+    <div class="music-start-screen" id="musicStartScreen">
+        <div class="music-start-content">
+            <h2>🎉 祝肖恒熙生日快乐！ 🎉</h2>
+            <p>点击下方按钮开启欢快的生日快乐歌，让我们一起为肖恒熙庆祝！</p>
+            <button class="start-music-btn pulse" id="startMusicBtn">🎵 播放生日快乐歌 🎵</button>
+        </div>
+    </div>
+
+    <!-- 音乐播放器 -->
+    <div class="music-player">
+        <div class="music-controls">
+            <button class="music-btn" id="playPauseBtn">⏸️</button>
+            <div class="volume-control">
+                <span class="music-btn">🔊</span>
+                <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider">
+            </div>
+        </div>
+        <div class="music-info">欢快生日快乐歌</div>
+    </div>
+
+    <div class="container">
+        <h1>生日快乐！</h1>
+        <span class="name-highlight">肖恒熙</span>
+        
+        <div class="birthday-message">
+            愿你的生活像魔方一样，多彩而充满无限可能！
+        </div>
+        
+        <div class="dancing-elements">
+            <div class="dancer">🎂</div>
+            <div class="dancer">🎁</div>
+            <div class="dancer">🎈</div>
+            <div class="dancer">🥳</div>
+            <div class="dancer">🎊</div>
+        </div>
+        
+        <div class="cube-container">
+            <div class="cube">
+                <div class="face front">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+                <div class="face back">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+                <div class="face right">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+                <div class="face left">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+                <div class="face top">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+                <div class="face bottom">
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                    <div class="mini-cube"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="wishes">
+            <h2>生日祝福</h2>
+            <p>亲爱的肖恒熙，</p>
+            <p>在这个特别的日子里，愿你的生活像魔方一样，每一面都充满色彩，每一次转动都带来新的惊喜！</p>
+            <p>愿你的智慧如魔方般灵活多变，愿你的未来如魔方般充满无限可能！</p>
+            <p>生日快乐！愿你的每一天都像解开魔方一样，充满成就感和喜悦！</p>
+        </div>
+        
+        <button id="confettiBtn">撒花庆祝！</button>
+        
+        <footer>
+            Made with ❤️ for 肖恒熙's Birthday
+        </footer>
+    </div>
+
+    <!-- 音频元素 - 使用欢快的生日快乐歌 -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mp3">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.wav" type="audio/wav">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        // 音乐控制
+        const audio = document.getElementById('birthdayMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicStartScreen = document.getElementById('musicStartScreen');
+        const startMusicBtn = document.getElementById('startMusicBtn');
+        
+        // 设置初始音量
+        audio.volume = volumeSlider.value / 100;
+        
+        // 显示音乐启动界面
+        window.addEventListener('load', function() {
+            musicStartScreen.classList.remove('hidden');
+            // 添加一些初始的纸屑效果
+            setTimeout(createConfetti, 1000);
+        });
+        
+        // 开始音乐按钮
+        startMusicBtn.addEventListener('click', function() {
+            // 隐藏启动界面
+            musicStartScreen.classList.add('hidden');
+            
+            // 播放音乐
+            audio.play().then(() => {
+                console.log('欢快生日快乐歌开始播放');
+                // 音乐开始后，让页面元素更有活力
+                document.querySelector('.cube').style.animationDuration = '6s';
+                document.querySelectorAll('.balloon').forEach(balloon => {
+                    balloon.style.animationDuration = '2.5s';
+                });
+                document.querySelectorAll('.dancer').forEach(dancer => {
+                    dancer.style.animationDuration = '0.8s';
+                });
+                
+                // 自动撒花庆祝
+                createConfetti();
+            }).catch(error => {
+                console.log('音乐播放失败:', error);
+                // 如果外部音乐无法播放，使用备用方案
+                playFallbackMusic();
+            });
+        });
+        
+        // 播放/暂停按钮
+        playPauseBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                playPauseBtn.innerHTML = '⏸️';
+                // 恢复动画速度
+                document.querySelector('.cube').style.animationDuration = '6s';
+            } else {
+                audio.pause();
+                playPauseBtn.innerHTML = '▶️';
+                // 减慢动画速度
+                document.querySelector('.cube').style.animationDuration = '15s';
+            }
+        });
+        
+        // 音量控制
+        volumeSlider.addEventListener('input', function() {
+            audio.volume = volumeSlider.value / 100;
+            
+            // 根据音量调整动画速度
+            const speed = 6 + (9 * (1 - audio.volume));
+            document.querySelector('.cube').style.animationDuration = `${speed}s`;
+        });
+        
+        // 备用音乐播放方案 - 更欢快的生日快乐歌
+        function playFallbackMusic() {
+            // 创建一个简单但更欢快的生日快乐旋律使用Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // 更欢快的生日快乐歌旋律
+                const notes = [
+                    {note: 330, duration: 0.3}, // E4
+                    {note: 330, duration: 0.3}, // E4
+                    {note: 349, duration: 0.6}, // F4
+                    {note: 392, duration: 0.6}, // G4
+                    
+                    {note: 392, duration: 0.3}, // G4
+                    {note: 349, duration: 0.3}, // F4
+                    {note: 330, duration: 0.6}, // E4
+                    {note: 294, duration: 0.6}, // D4
+                    
+                    {note: 262, duration: 0.3}, // C4
+                    {note: 262, duration: 0.3}, // C4
+                    {note: 294, duration: 0.6}, // D4
+                    {note: 330, duration: 0.9}, // E4
+                    
+                    {note: 330, duration: 0.3}, // E4
+                    {note: 294, duration: 0.6}, // D4
+                    {note: 294, duration: 1.2}, // D4
+                    
+                    // 欢快的结尾
+                    {note: 330, duration: 0.2}, // E4
+                    {note: 349, duration: 0.2}, // F4
+                    {note: 392, duration: 0.2}, // G4
+                    {note: 523, duration: 0.2}, // C5
+                    {note: 392, duration: 0.2}, // G4
+                    {note: 523, duration: 0.6}  // C5
+                ];
+                
+                let time = audioContext.currentTime;
+                
+                notes.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = note.note;
+                    oscillator.type = 'triangle'; // 使用更明亮的三角波
+                    
+                    // 更动态的音量变化
+                    gainNode.gain.setValueAtTime(0.4, time);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, time + note.duration);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + note.duration);
+                    
+                    time += note.duration;
+                });
+                
+                // 循环播放
+                setTimeout(playFallbackMusic, time * 1000);
+                
+            } catch (error) {
+                console.log('备用音乐播放也失败了:', error);
+            }
+        }
+        
+        // 创建五彩纸屑效果 - 从顶部出现
+        document.getElementById('confettiBtn').addEventListener('click', function() {
+            createConfetti();
+            
+            // 点击撒花时也触发一些音乐效果
+            if (!audio.paused) {
+                // 短暂加速魔方旋转
+                document.querySelector('.cube').style.animationDuration = '3s';
+                setTimeout(() => {
+                    document.querySelector('.cube').style.animationDuration = '6s';
+                }, 1000);
+            }
+        });
+        
+        function createConfetti() {
+            const colors = ['#ff006e', '#ffbe0b', '#3a86ff', '#8338ec', '#06d6a0', '#fb5607'];
+            const container = document.body;
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // 纸屑从页面顶部随机位置出现
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px'; // 从页面顶部开始
+                
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 12 + 8 + 'px';
+                confetti.style.height = Math.random() * 12 + 8 + 'px';
+                confetti.style.opacity = '1';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
+                
+                container.appendChild(confetti);
+                
+                // 动画 - 从顶部向下飘落
+                const animation = confetti.animate([
+                    { 
+                        transform: 'translateY(0) rotate(0deg)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+    </script>
+</body>
+</html>
